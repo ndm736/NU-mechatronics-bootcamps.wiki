@@ -1,3 +1,28 @@
+
+What is Mechatronics
+
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/mechatronics.png)
+
+
+Coding with Python
+
+
+Building Circuits
+
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/breadboard.jpg)
+
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/breadboard-clips.jpg)
+
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/breadboard-layout.jpeg)
+
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/wire-comparison.jpg)
+
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/wire-kits.jpg)
+
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/wirecutter.jpg)
+
+
+
 The Raspberry Pi Pico is a breakout board for the RP2040 microcontroller.  
 
 [RP2040 microcontroller product page](https://www.raspberrypi.com/products/rp2040/)  
