@@ -16,6 +16,49 @@ Because the code is interpreted we can write it one line at a time and test as w
 
 Think of REPL as an advanced graphing calculator. Try doing math. Make a variable and assign it a value and do some math on it. Note that you can make a variable, then reassign it a new value of a different type, like from an integer to a floating point number to a string, Python doesn't care! It is a lot like Matlab in that way. Check out all of the standard [Python operations](https://www.w3schools.com/python/python_operators.asp).  
 
-Python actually has a very limited set of [standard functions](https://docs.python.org/3/library/functions.html). The power of Python comes from additional libraries that can be added with the import command. To see the libraries you have, type pip list. For example, there are lots of math functions in the library [numpy](https://numpy.org/).  
+Python actually has a very limited set of [standard functions](https://docs.python.org/3/library/functions.html). The power of Python comes from additional libraries that can be added with the import command. To see the libraries you have, type pip list. For example, there are lots of math functions in the library [numpy](https://numpy.org/). The challenge is looking up the functions and how to use them.  
 
-Type import numpy, and then 
+Type import numpy, and then enter a dot, then press tab, and you can see all of the functions available. Try numpy.mean([4,5,6,7]) and you should get 5.5.  
+
+REPL is good for testing quick commands, but for longer code, use the text editor window in Mu to write the code and save as a .py file, and press the Run button to run the code. Use the print() function to see variables as the code runs. For instance, try:  
+
+```py
+for i in range(0,10):
+    print(i)
+```
+
+Or try:
+
+```py
+for i in range(0,10):
+    if i == 7:
+        print("SEVEN!")
+```
+
+Note that Python is a space delimited language, so after an operation like for or if there is a :, and the lines that happen if those commands are true are indented by four spaces or a tab.  
+
+There is so much we can do in Python! I'll point out one more thing, Mu comes with a version of Python set up for graphics, called pygamezero. Change the Mode to pygamezero and Play the following code:  
+
+```py
+# https://github.com/lordmauve/pgzero/tree/master/examples/basic
+
+WIDTH = 500
+HEIGHT = 100
+TITLE = "Fading Green!"
+c = 0
+
+def draw():
+    screen.fill((0, c, 0))
+
+def update(dt):
+    global c, HEIGHT
+    c = (c + 1) % 256
+    if c == 255:
+        HEIGHT += 10
+
+def on_mouse_down(button, pos):
+    print("Mouse button", button, "clicked at", pos)
+```
+
+A window will open and slowly change the background color, and if you click in the window, the position of the click will print in a terminal window. pygamezero has functions for drawing images, interacting with the keyboard and mouse, and playing sounds and videos. You can make very slick demonstrations of apps and programs like this, relatively quickly and with only a few hours of programming experience. Keep that in mind as you go about prototyping your ideas!  
+
