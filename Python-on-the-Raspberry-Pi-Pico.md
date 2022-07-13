@@ -1,10 +1,16 @@
+A microcontroller is a mini computer, usually with just one program on it that runs when there is power. The programs are generally simple, but could be as complicated as a Fitbit. Any more complicated than that and you'd want an actual mini computer to do the work.  
+
+A microcontroller interacts with the world using voltages produced and read by pins. Our code will look like regular computer code, but with functions that talk to pins to interact with the world.  
+
+There are many brands of microcontrollers, but the easiest to prototype with come presoldered onto a breakout board, and with open source software to program them. The most famous type is from Arduino, programmed in C. Since we already know some Python, let's use a breakout board that can be programmed in a subset of Python called Circuit Python. This is a fast moving field, but right now the most popular Circuit Python board is the Raspberry Pi Pico.  
+
 The Raspberry Pi Pico is a breakout board for the RP2040 microcontroller.  
 
 [RP2040 microcontroller product page](https://www.raspberrypi.com/products/rp2040/)  
 
-The RP2040 has 2 ARM M0+ CPUs that can run with a clock up to 133MHz, 264k RAM, and no flash memory. It is only comes in a surface mount package, and is available for about $1. In general it is way more powerful than the PIC, with the caveat that you need to add external flash memory, which can be just as expensive as the microcontroller, plus must be carefully routed on the PCB. The RP2040 also has a limited selection of peripherals (2 I2C, 2 UART, 2 SPI, 16 PWM, 4 ADC) which is typically all that is needed, but the PIC has some special peripherals like capacitive sensing that can be useful. The RP2040 makes up for the lack of peripherals with special reprogrammable blocks called PIO. PIO are kind of like big blocks of NAND gates that can be configured in assembly code to automatically read or write digital signals and generate interrupts. For instance, PIO can automatically send out WS2812 logic, without polling a timer like we did with the PIC. Plus the RP2040 has a USB peripheral, and an integrated bootloader based on the mass storage device (MSD) type of USB (like a thumb drive) instead of communication device class (CDC) type of USB (like a serial bootloader on an Arduino or NU32).  
+The RP2040 has 2 ARM M0+ CPUs that can run with a clock up to 133MHz, 264k RAM, and no flash memory. It is only comes in a surface mount package, and is available for about $1. The RP2040 also has a limited selection of peripherals (2 I2C, 2 UART, 2 SPI, 16 PWM, 4 ADC) which is typically all that is needed. The RP2040 makes up for the lack of peripherals with special reprogrammable blocks called PIO. PIO are kind of like big blocks of NAND gates that can be configured in assembly code to automatically read or write digital signals and generate interrupts. For instance, PIO can automatically send out WS2812 logic, without polling a timer. Plus the RP2040 has a USB peripheral, and an integrated bootloader based on the mass storage device (MSD) type of USB (like a thumb drive) instead of communication device class (CDC) type of USB (like a serial bootloader on an Arduino).  
 
-The [Raspberry Pi foundation](https://www.raspberrypi.org/) manufactures the RP2040, and sells a breakout board called the Raspberry Pi Pico, or just [Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/). The Pico is [$4 on Digikey](https://www.digikey.com/en/products/detail/raspberry-pi/SC0915/13624793), which is insane (the [PIC32MX170F256B](https://www.digikey.com/en/products/detail/microchip-technology/PIC32MX170F256B-I-SP/4902616) is more than $4 if you by more than 100 units, and that's just the chip!)  
+The [Raspberry Pi foundation](https://www.raspberrypi.org/) manufactures the RP2040, and sells a breakout board called the Raspberry Pi Pico, or just [Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/). The Pico is [$4 on Digikey](https://www.digikey.com/en/products/detail/raspberry-pi/SC0915/13624793), which is insane (the [PIC32MX170F256B](https://www.digikey.com/en/products/detail/microchip-technology/PIC32MX170F256B-I-SP/4902616) I use in ME433 Advanced Mechatronics is more than $4 if you by more than 100 units, and that's just the chip!)  
 
 The Pico has [2MB](https://datasheets.raspberrypi.com/pico/pico-product-brief.pdf) of external flash memory, and breaks out most of the pins, and has a button to put the board into bootloader mode. There are [lots](https://www.adafruit.com/product/4884) [of](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) [other](https://www.sparkfun.com/products/18288) RP2040 boards for reasonable prices that include battery chargers, neopixels, and plugs for I2C chips, and the Pico does not have very good labels on the [silkscreen](https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf), but for the price is a nice board to play with.  
 
@@ -22,13 +28,11 @@ The Pico does not come with CircuitPython installed, so the first thing you have
 
 Press and hold the BOOTSEL button while plugging the Pico in, and it will enumerate as a drive on your computer called RPI-RP2. Drag and drop the .UF2 file onto the drive and the Pico will program itself, and the drive will disappear and come back as a drive called CIRCUITPY. In CIRCUITPY is a file called code.py, which is where you code goes. Edit the code in a text editor, and when you save it the code will run. If the code contains a print statement, then a USB serial port will be available to communicate over. The RP2040 has native USB and communicates without a baud when you open the port, so you can leave the default baud when you open the port.  
 
-I like to work on the code in the Visual Studio Code editor and use putty or screen for a terminal emulator, but another really easy IDE to use is [Mu](https://codewith.mu/) (pronounced moo). Mu comes with some other types of python, and a plotting program if you format your print statements the right way, so let's try it out. Download and install Mu, put CircuitPython on your Pico, and open Mu in CircuitPython mode.  
-
 [CircuitPython tips and tricks](https://github.com/todbot/circuitpython-tricks)  
 
-The default code.py contains the classic Hello World print statement. Press the Serial button in Mu and the code will run, and end, and you'll see a bunch of stuff written in the serial monitor. Click inside the serial monitor and press Ctrl-D to run the code again. Press any key to enter REPL mode.  
+Open Mu and change the Mode to Circuit Python. The Pico has one file on it called code.py, which contains the classic Hello World print statement. Press the Serial button in Mu and the code will run, and end, and you'll see a bunch of stuff written in the serial monitor. Click inside the serial monitor and press Ctrl-D to run the code again. Press any key to enter REPL mode.  
 
-In REPL mode you can interact with python directly. Note that this is not python running on your computer, this is CircuitPython running on the RP2040, and communication over USB. Pretty cool! REPL mode is great for testing out code without writing a file, and using the help function and tabbing autocomplete to list what functions are inside different classes.  
+In REPL mode you can interact with python directly. Note that this is not python running on your computer, this is Circuit Python running on the RP2040, with communication over USB. Pretty cool! REPL mode is great for testing out code without writing a file, and using the help function and tabbing autocomplete to list what functions are inside different classes.  
 
 For instance, import the os module, and then type os dot and press tab to see all the things that come with os:
 
@@ -55,7 +59,7 @@ You can see all of the default modules with:
 help("modules")
 ```
 
-Everything else has to be added with external libraries, we'll do that in the next class.  
+Everything else has to be added with external libraries, we'll do that soon.  
 
 Here is the pinout of the Pico:  
 
@@ -90,8 +94,6 @@ while 1:
     time.sleep(.05) # delay in seconds
 ```
 
-What is the resolution of the ADC? What is the resolution of time.monotonic()? How can you do higher resolution time? How long does it take to turn a pin on?  
-
 Note that from the serial monitor you can press Ctrl-C to kill the code and get to REPL if you suspect an infinite loop. Also, you cannot print too much data to the serial monitor in Mu, Mu will crash if you print over 100 times per second (putty and screen do a little better but will also eventually crash).  
 
 Where python really shines is with higher orders of math. On your computer, you would use numpy or scipy for math functions. In CircuitPython, these libraries come from the [ulab module](https://micropython-ulab.readthedocs.io/en/latest/).  
@@ -109,4 +111,4 @@ print(np.median(a))
 # Want to know all the functions available in numpy? In REPL type np. and press Tab.
 ```
 
-**Your assignment:** Make an array with 1024 elements. Into the array, sum 3 sine waves each with a different frequency. Take an FFT of the array and plot the output. Upload your code and a screenshot of the plot in a folder called HW10 in your repo.  
+
