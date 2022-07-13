@@ -52,6 +52,6 @@ There are several equivalent ways to build the circuit:
 
 If you inert the button in series with the components, you can activate the LED with the button:  
 
-![button led diagram and breadboard](here)  
+![button led diagram and breadboard](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/led-button-sch.png)  
 
 Many interesting circuits can be built with components, but adding a microcontroller will make the prototyping process faster. For instance, what if we wanted to turn the LED off with a button press instead of on? With a straight circuit, the diagram would need to be redesigned and the circuit rebuilt. With the microcontroller, only the code would change.  
