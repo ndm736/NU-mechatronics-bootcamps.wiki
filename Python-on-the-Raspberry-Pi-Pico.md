@@ -111,4 +111,11 @@ print(np.median(a))
 # Want to know all the functions available in numpy? In REPL type np. and press Tab.
 ```
 
+Your kit contains an RC Servo motor and a strip of addressable RGB LEDs. These are some of the most commonly requested components in the lab. The RC Servo is a position controlled motor: you command it to move to an angle between 0 and 180 degrees, and it will go there and hold the angle. The LEDs can each be a different color and brightness, and are sold in a variety of packages, including an infinitely long flexible strip, allowing for lots of controllable color.  
+
+Circuit Python on the Pico does not come with libraries for the RC Servo and Neopixel, you need to add them manually. Download the [Adafruit Circuit Python bundle](https://circuitpython.org/libraries) zip file, unzip the folder, and move the desired libraries onto the CIRCUITPY/lib folder of the Pico drive.
+
+Follow the [example for RC servo](https://learn.adafruit.com/circuitpython-essentials/circuitpython-servo)
+
+Follow the [example for Neopixel](https://learn.adafruit.com/circuitpython-essentials/circuitpython-neopixel)
 
