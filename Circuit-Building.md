@@ -36,19 +36,19 @@ All circuits need a power source. In this case we will use the USB power from yo
 
 Current will come out of the 3.3V pin, power our circuit, and then return to the battery in the ground pin. The Pico provides many ground pins, so you can choose any of them. There aren't many 3.3V holes to use, and all of our circuits will need 3.3V, so use a wire to jump 3.3V into the red power rail of the breadboard to make many more 3.3V holes. Connect the other red rail to the 3.3V rail so that you have 3.3V on both sides of the board. Do the same with ground. Use red wire for 3.3V and black wire for ground to make it easier to debug later:  
 
-![power rails](here)  
+![power rails](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/breadboard-rails.jpg)  
 
 The first circuit is a power indication LED. The long side of the LED goes to 3.3V, the short side goes to a 330 ohm resistor, and the other side of the resistor goes to ground:  
 
-![power led diagram](here)  
+![power led diagram](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/led-sch.png)  
 
 There are several equivalent ways to build the circuit: 
 
-![](1)  
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/power-led-1.jpg)  
 
-![](2)  
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/power-led-2.jpg)  
 
-![](3)  
+![](https://github.com/ndm736/NU-mechatronics-bootcamps/blob/main/img/power-led-3.jpg)  
 
 If you inert the button in series with the components, you can activate the LED with the button:  
 
